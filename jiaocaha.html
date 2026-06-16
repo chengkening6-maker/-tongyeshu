@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>交叉学科实验室 | 橙可能</title>
+    <meta name="description" content="把心理、技术、商业、设计和生活经验揉在一起，看看能长出什么奇怪但有用的东西。" />
+    <meta name="keywords" content="交叉学科,跨领域思考,创新实验,橙可能,tongyeshu" />
+    <meta name="author" content="橙可能 (tongyeshu)" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="交叉学科实验室 | 橙可能" />
+    <meta property="og:description" content="把心理、技术、商业、设计和生活经验揉在一起，看看能长出什么奇怪但有用的东西。" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
+
+    <style>
+      :root {
+        --ink: #151515;
+        --paper: #fff6df;
+        --cream: #f8e9bd;
+        --red: #f3483f;
+        --blue: #2e63f2;
+        --cyan: #0fb6c8;
+        --yellow: #ffd447;
+        --green: #58c86b;
+        --shadow: 7px 7px 0 var(--ink);
+        --radius: 8px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at 15% 10%, rgba(15, 182, 200, 0.18), transparent 26rem),
+          radial-gradient(circle at 88% 18%, rgba(46, 99, 242, 0.2), transparent 24rem),
+          linear-gradient(135deg, rgba(21, 21, 21, 0.04) 25%, transparent 25%) 0 0 / 18px 18px,
+          var(--paper);
+        color: var(--ink);
+        font-family: "Arial Black", "Microsoft YaHei", system-ui, sans-serif;
+        overflow-x: hidden;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        justify-content: center;
+        padding: 0.75rem;
+        pointer-events: none;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        width: min(980px, calc(100vw - 1.5rem));
+        padding: 0.45rem;
+        background: rgba(255, 246, 223, 0.88);
+        border: 3px solid var(--ink);
+        border-radius: 999px;
+        box-shadow: 4px 4px 0 var(--ink);
+        backdrop-filter: blur(10px);
+        pointer-events: auto;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-width: max-content;
+        padding: 0.45rem 0.8rem;
+        color: #fff;
+        background: var(--ink);
+        border-radius: 999px;
+        font-size: 0.88rem;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 1.55rem;
+        height: 1.55rem;
+        background: var(--yellow);
+        border-radius: 50%;
+        color: var(--ink);
+      }
+
+      .nav-links {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.1rem;
+        width: 100%;
+      }
+
+      .nav a {
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--ink);
+        padding: 0.55rem 0.8rem;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .nav a:hover {
+        background: var(--yellow);
+      }
+
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: clamp(2rem, 5vw, 4rem) 1rem;
+      }
+
+      .channel-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .issue-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.35rem 0.65rem;
+        color: #fff;
+        background: var(--cyan);
+        border: 3px solid var(--ink);
+        box-shadow: 3px 3px 0 var(--ink);
+        transform: rotate(-1deg);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+
+      h1 {
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        line-height: 0.9;
+        text-transform: uppercase;
+        text-shadow:
+          3px 3px 0 var(--red),
+          6px 6px 0 var(--ink);
+        margin-bottom: 1rem;
+      }
+
+      .channel-intro {
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        font-family: "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        font-weight: 700;
+      }
+
+      .experiment-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .experiment-card {
+        position: relative;
+        border: 4px solid var(--ink);
+        border-radius: var(--radius);
+        background: #fff;
+        box-shadow: var(--shadow);
+        padding: 1.5rem;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        overflow: hidden;
+      }
+
+      .experiment-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 80px;
+        height: 80px;
+        background:
+          linear-gradient(45deg, transparent 50%, var(--yellow) 50%);
+        border-left: 3px solid var(--ink);
+        border-bottom: 3px solid var(--ink);
+      }
+
+      .experiment-card:hover {
+        transform: rotate(-2deg) translateY(-5px);
+        box-shadow: 12px 12px 0 var(--ink);
+      }
+
+      .experiment-number {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        z-index: 2;
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+
+      .experiment-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+        position: relative;
+      }
+
+      .experiment-card p {
+        font-family: "Microsoft YaHei", system-ui, sans-serif;
+        line-height: 1.7;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      .experiment-tags {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+      }
+
+      .tag {
+        padding: 0.3rem 0.6rem;
+        background: var(--cream);
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: 700;
+      }
+
+      .placeholder {
+        padding: 3rem 2rem;
+        border: 3px dashed var(--ink);
+        border-radius: var(--radius);
+        background: var(--cream);
+        text-align: center;
+        font-family: "Microsoft YaHei", system-ui, sans-serif;
+        margin: 2rem 0;
+      }
+
+      .placeholder strong {
+        display: block;
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3rem;
+        border: 3px solid var(--ink);
+        border-radius: var(--radius);
+        padding: 0.75rem 1rem;
+        color: var(--ink);
+        background: #fff;
+        box-shadow: 4px 4px 0 var(--ink);
+        text-decoration: none;
+        font-weight: 700;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      .btn:hover {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 var(--ink);
+      }
+
+      .btn-primary {
+        background: var(--yellow);
+      }
+
+      @media (max-width: 768px) {
+        .nav {
+          border-radius: var(--radius);
+        }
+
+        .nav-links {
+          overflow-x: auto;
+          justify-content: flex-start;
+        }
+
+        .experiment-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="index.html" aria-label="返回主页">
+          <span class="brand-mark">!</span>
+          <span>tongyeshu</span>
+        </a>
+        <div class="nav-links">
+          <a href="index.html#name">代号</a>
+          <a href="index.html#about">档案</a>
+          <a href="index.html#skills">技能宇宙</a>
+          <a href="index.html#projects">实验</a>
+          <a href="index.html#contact">联系</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container">
+      <div class="channel-header">
+        <span class="issue-label">CHANNEL 04 / 交叉学科实验室</span>
+        <h1>交叉学科<br />实验室</h1>
+        <p class="channel-intro">
+          把心理、技术、商业、设计和生活经验揉在一起，<br />
+          看看能长出什么奇怪但有用的东西。
+        </p>
+      </div>
+
+      <!-- 占位符：等待你添加内容 -->
+      <div class="placeholder">
+        <strong>🧪 实验正在进行中...</strong>
+        <p>这里是交叉学科实验室的展示空间。你可以在这里记录：</p>
+        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+          <li>🔬 跨领域的思维实验</li>
+          <li>💡 心理×技术×商业的交叉应用</li>
+          <li>🎨 设计思维与生活观察</li>
+          <li>🌱 那些奇怪但有用的发现</li>
+        </ul>
+      </div>
+
+      <!-- 示例实验卡片结构（注释掉，供你参考） -->
+      <!--
+      <div class="experiment-grid">
+        <div class="experiment-card">
+          <span class="experiment-number">#001</span>
+          <h3>实验标题</h3>
+          <p>实验的简要描述和发现...</p>
+          <div class="experiment-tags">
+            <span class="tag">心理学</span>
+            <span class="tag">技术</span>
+            <span class="tag">商业</span>
+          </div>
+        </div>
+      </div>
+      -->
+
+      <div style="text-align: center; margin-top: 3rem;">
+        <a href="index.html" class="btn btn-primary">← 返回主频道</a>
+      </div>
+    </main>
+  </body>
+</html>

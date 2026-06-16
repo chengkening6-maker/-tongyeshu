@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>小汽车观察簿 | 橙可能</title>
+    <meta name="description" content="收集各种各样的小汽车：外形、气质、故事感，以及它们为什么会让人多看一眼。" />
+    <meta name="keywords" content="小汽车观察,汽车设计,汽车美学,橙可能,tongyeshu" />
+    <meta name="author" content="橙可能 (tongyeshu)" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="小汽车观察簿 | 橙可能" />
+    <meta property="og:description" content="收集各种各样的小汽车：外形、气质、故事感，以及它们为什么会让人多看一眼。" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
+
+    <style>
+      :root {
+        --ink: #151515;
+        --paper: #fff6df;
+        --cream: #f8e9bd;
+        --red: #f3483f;
+        --blue: #2e63f2;
+        --cyan: #0fb6c8;
+        --yellow: #ffd447;
+        --green: #58c86b;
+        --shadow: 7px 7px 0 var(--ink);
+        --radius: 8px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at 15% 10%, rgba(88, 200, 107, 0.16), transparent 26rem),
+          radial-gradient(circle at 88% 18%, rgba(15, 182, 200, 0.18), transparent 24rem),
+          linear-gradient(135deg, rgba(21, 21, 21, 0.04) 25%, transparent 25%) 0 0 / 18px 18px,
+          var(--paper);
+        color: var(--ink);
+        font-family: "Arial Black", "Microsoft YaHei", system-ui, sans-serif;
+        overflow-x: hidden;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        justify-content: center;
+        padding: 0.75rem;
+        pointer-events: none;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        width: min(980px, calc(100vw - 1.5rem));
+        padding: 0.45rem;
+        background: rgba(255, 246, 223, 0.88);
+        border: 3px solid var(--ink);
+        border-radius: 999px;
+        box-shadow: 4px 4px 0 var(--ink);
+        backdrop-filter: blur(10px);
+        pointer-events: auto;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-width: max-content;
+        padding: 0.45rem 0.8rem;
+        color: #fff;
+        background: var(--ink);
+        border-radius: 999px;
+        font-size: 0.88rem;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 1.55rem;
+        height: 1.55rem;
+        background: var(--yellow);
+        border-radius: 50%;
+        color: var(--ink);
+      }
+
+      .nav-links {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.1rem;
+        width: 100%;
+      }
+
+      .nav a {
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--ink);
+        padding: 0.55rem 0.8rem;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .nav a:hover {
+        background: var(--yellow);
+      }
+
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: clamp(2rem, 5vw, 4rem) 1rem;
+      }
+
+      .channel-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .issue-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.35rem 0.65rem;
+        color: #fff;
+        background: var(--green);
+        border: 3px solid var(--ink);
+        box-shadow: 3px 3px 0 var(--ink);
+        transform: rotate(-1deg);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+
+      h1 {
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        line-height: 0.9;
+        text-transform: uppercase;
+        text-shadow:
+          3px 3px 0 var(--cyan),
+          6px 6px 0 var(--ink);
+        margin-bottom: 1rem;
+      }
+
+      .channel-intro {
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        font-family: "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        font-weight: 700;
+      }
+
+      .car-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .car-card {
+        border: 4px solid var(--ink);
+        border-radius: var(--radius);
+        background: #fff;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .car-card:hover {
+        transform: translateY(-5px) rotate(-1deg);
+        box-shadow: 10px 10px 0 var(--ink);
+      }
+
+      .car-image {
+        height: 200px;
+        background:
+          repeating-linear-gradient(-45deg, rgba(21, 21, 21, 0.08) 0 8px, transparent 8px 16px),
+          var(--green);
+        border-bottom: 4px solid var(--ink);
+        display: grid;
+        place-items: center;
+        font-size: 3rem;
+      }
+
+      .car-body {
+        padding: 1.5rem;
+        font-family: "Microsoft YaHei", system-ui, sans-serif;
+      }
+
+      .car-body h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .car-meta {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .meta-tag {
+        padding: 0.25rem 0.5rem;
+        background: var(--cream);
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: 700;
+      }
+
+      .car-body p {
+        line-height: 1.7;
+        font-weight: 700;
+      }
+
+      .placeholder {
+        padding: 3rem 2rem;
+        border: 3px dashed var(--ink);
+        border-radius: var(--radius);
+        background: var(--cream);
+        text-align: center;
+        font-family: "Microsoft YaHei", system-ui, sans-serif;
+        margin: 2rem 0;
+      }
+
+      .placeholder strong {
+        display: block;
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3rem;
+        border: 3px solid var(--ink);
+        border-radius: var(--radius);
+        padding: 0.75rem 1rem;
+        color: var(--ink);
+        background: #fff;
+        box-shadow: 4px 4px 0 var(--ink);
+        text-decoration: none;
+        font-weight: 700;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      .btn:hover {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 var(--ink);
+      }
+
+      .btn-primary {
+        background: var(--yellow);
+      }
+
+      @media (max-width: 768px) {
+        .nav {
+          border-radius: var(--radius);
+        }
+
+        .nav-links {
+          overflow-x: auto;
+          justify-content: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="index.html" aria-label="返回主页">
+          <span class="brand-mark">!</span>
+          <span>tongyeshu</span>
+        </a>
+        <div class="nav-links">
+          <a href="index.html#name">代号</a>
+          <a href="index.html#about">档案</a>
+          <a href="index.html#skills">技能宇宙</a>
+          <a href="index.html#projects">实验</a>
+          <a href="index.html#contact">联系</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container">
+      <div class="channel-header">
+        <span class="issue-label">CHANNEL 02 / 小汽车观察簿</span>
+        <h1>小汽车<br />观察簿</h1>
+        <p class="channel-intro">
+          收集各种各样的小汽车：外形、气质、故事感，<br />
+          以及它们为什么会让人多看一眼。
+        </p>
+      </div>
+
+      <!-- 占位符：等待你添加内容 -->
+      <div class="placeholder">
+        <strong>🚗 图鉴正在收集中...</strong>
+        <p>这里是小汽车观察簿的展示空间。你可以在这里记录：</p>
+        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+          <li>🏎️ 令人心动的车型设计</li>
+          <li>🎨 汽车的外形与气质分析</li>
+          <li>📸 路上偶遇的有故事感的车</li>
+          <li>💭 为什么某些车会让人多看一眼</li>
+        </ul>
+      </div>
+
+      <!-- 示例汽车卡片结构（注释掉，供你参考） -->
+      <!--
+      <div class="car-grid">
+        <div class="car-card">
+          <div class="car-image">🚗</div>
+          <div class="car-body">
+            <h3>车型名称</h3>
+            <div class="car-meta">
+              <span class="meta-tag">品牌</span>
+              <span class="meta-tag">年份</span>
+              <span class="meta-tag">类型</span>
+            </div>
+            <p>这辆车的外形、气质、故事感...</p>
+          </div>
+        </div>
+      </div>
+      -->
+
+      <div style="text-align: center; margin-top: 3rem;">
+        <a href="index.html" class="btn btn-primary">← 返回主频道</a>
+      </div>
+    </main>
+  </body>
+</html>
